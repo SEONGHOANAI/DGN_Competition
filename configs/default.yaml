@@ -1,0 +1,77 @@
+preprocess:
+  metadata_path: celebvhq_info.json
+  video_dir: datasets
+  output_dir: artifacts/preprocessed
+  image_size: 256
+  frames_per_clip: 1
+  min_duration: 0.5
+  min_bbox_area: 0.12
+  max_bbox_area: 0.70
+  min_bbox_aspect: 0.50
+  max_bbox_aspect: 0.80
+  max_active_actions: 8
+  max_active_appearances: 12
+  min_sharpness: 20.0
+  max_clips:
+  seed: 42
+
+priors:
+  preprocessed_dir: artifacts/preprocessed
+  output_dir: artifacts/priors
+  tau: 20.0
+  bbox_grid_size: 4
+  feature_backend: basic
+  clip_model_name: 
+  max_prototype_images:
+  seed: 42
+
+train:
+  preprocessed_dir: artifacts/preprocessed
+  prior_dir: artifacts/priors
+  output_dir: outputs/checkpoints
+  pretrained_model_name_or_path: stable-diffusion-v1-5/stable-diffusion-v1-5
+  image_size: 256
+  train_batch_size: 2
+  gradient_accumulation_steps: 4
+  max_train_steps: 1000
+  learning_rate: 0.0001
+  condition_learning_rate: 0.0001
+  mixed_precision: fp16
+  lora_rank: 16
+  num_condition_tokens: 8
+  seed: 42
+
+generate:
+  checkpoint_dir: outputs/checkpoints
+  prior_dir: artifacts/priors
+  output_dir: outputs/candidates
+  pretrained_model_name_or_path: stable-diffusion-v1-5/stable-diffusion-v1-5
+  num_images: 3000
+  image_size: 256
+  batch_size: 1
+  num_inference_steps: 30
+  guidance_scale: 7.0
+  negative_prompt: deformed face, distorted face, malformed eyes, asymmetric eyes, bad anatomy, waxy skin, plastic skin, blurry, low quality, uncanny, duplicate face, extra teeth
+  num_condition_tokens: 8
+  seed: 42
+
+select:
+  real_dir: artifacts/preprocessed/images
+  candidate_dir: outputs/candidates/images
+  candidate_manifest: outputs/candidates/manifest.jsonl
+  output_dir: outputs/final_1000
+  num_select: 1000
+  feature_backend: basic
+  diversity_threshold: 0.985
+  min_face_quality: 0.35
+  face_quality_weight: 0.35
+  seed: 42
+
+evaluate:
+  real_dir: artifacts/preprocessed/images
+  fake_dir: outputs/final_1000/images
+  real_manifest: artifacts/preprocessed/manifest.jsonl
+  fake_manifest: outputs/final_1000/manifest.json
+  output_path: outputs/final_1000/metrics.json
+  feature_backend: basic
+  seed: 42
