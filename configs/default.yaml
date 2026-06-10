@@ -2,7 +2,7 @@ preprocess:
   metadata_path: celebvhq_info.json
   video_dir: datasets
   output_dir: artifacts/preprocessed
-  image_size: 256
+  image_size: 512
   frames_per_clip: 1
   min_duration: 0.5
   min_bbox_area: 0.12
@@ -29,8 +29,8 @@ train:
   preprocessed_dir: artifacts/preprocessed
   prior_dir: artifacts/priors
   output_dir: outputs/checkpoints
-  pretrained_model_name_or_path: stable-diffusion-v1-5/stable-diffusion-v1-5
-  image_size: 256
+  pretrained_model_name_or_path: emilianJR/epiCRealism
+  image_size: 512
   train_batch_size: 2
   gradient_accumulation_steps: 4
   max_train_steps: 1000
@@ -45,9 +45,10 @@ generate:
   checkpoint_dir: outputs/checkpoints
   prior_dir: artifacts/priors
   output_dir: outputs/candidates
-  pretrained_model_name_or_path: stable-diffusion-v1-5/stable-diffusion-v1-5
+  pretrained_model_name_or_path: emilianJR/epiCRealism
   num_images: 3000
-  image_size: 256
+  image_size: 512
+  final_image_size: 256
   batch_size: 1
   num_inference_steps: 30
   guidance_scale: 7.0
@@ -61,10 +62,18 @@ select:
   candidate_manifest: outputs/candidates/manifest.jsonl
   output_dir: outputs/final_1000
   num_select: 1000
+  final_image_size: 256
   feature_backend: basic
   diversity_threshold: 0.985
   min_face_quality: 0.35
   face_quality_weight: 0.35
+  metric_objective: kid_toppr
+  coverage_weight: 0.30
+  mmd_weight: 0.25
+  support_weight: 0.30
+  quality_weight: 0.15
+  max_per_real_cluster: 0
+  num_real_clusters: 128
   seed: 42
 
 evaluate:

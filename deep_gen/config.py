@@ -16,7 +16,7 @@ class PreprocessConfig:
     metadata_path: Path = Path("celebvhq_info.json")
     video_dir: Path = Path("datasets")
     output_dir: Path = Path("artifacts/preprocessed")
-    image_size: int = 256
+    image_size: int = 512
     frames_per_clip: int = 1
     min_duration: float = 0.5
     min_bbox_area: float = 0.12
@@ -47,8 +47,8 @@ class TrainConfig:
     preprocessed_dir: Path = Path("artifacts/preprocessed")
     prior_dir: Path = Path("artifacts/priors")
     output_dir: Path = Path("outputs/checkpoints")
-    pretrained_model_name_or_path: str = "stable-diffusion-v1-5/stable-diffusion-v1-5"
-    image_size: int = 256
+    pretrained_model_name_or_path: str = "emilianJR/epiCRealism"
+    image_size: int = 512
     train_batch_size: int = 2
     gradient_accumulation_steps: int = 4
     max_train_steps: int = 1000
@@ -65,9 +65,10 @@ class GenerateConfig:
     checkpoint_dir: Path = Path("outputs/checkpoints")
     prior_dir: Path = Path("artifacts/priors")
     output_dir: Path = Path("outputs/candidates")
-    pretrained_model_name_or_path: str = "stable-diffusion-v1-5/stable-diffusion-v1-5"
+    pretrained_model_name_or_path: str = "emilianJR/epiCRealism"
     num_images: int = 3000
-    image_size: int = 256
+    image_size: int = 512
+    final_image_size: int = 256
     batch_size: int = 1
     num_inference_steps: int = 30
     guidance_scale: float = 7.0
@@ -86,10 +87,18 @@ class SelectConfig:
     candidate_manifest: Path = Path("outputs/candidates/manifest.jsonl")
     output_dir: Path = Path("outputs/final_1000")
     num_select: int = 1000
+    final_image_size: int = 256
     feature_backend: str = "clip"
     diversity_threshold: float = 0.985
     min_face_quality: float = 0.35
     face_quality_weight: float = 0.35
+    metric_objective: str = "kid_toppr"
+    coverage_weight: float = 0.30
+    mmd_weight: float = 0.25
+    support_weight: float = 0.30
+    quality_weight: float = 0.15
+    max_per_real_cluster: int = 0
+    num_real_clusters: int = 128
     seed: int = DEFAULT_SEED
 
 

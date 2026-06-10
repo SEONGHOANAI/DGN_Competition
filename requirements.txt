@@ -15,4 +15,3 @@ torchvision>=0.17.0
 transformers>=4.42.0
 pytest>=8.0.0
 black>=24.0.0
-
